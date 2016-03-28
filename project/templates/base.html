@@ -1,0 +1,52 @@
+{% load static %}
+{% load i18n %}
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{% block title %}Ies Schute{% endblock %}</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <!--[if lt IE 9]>
+        <script src="{% static 'html5shiv.min.js' %}"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="{% static 'main.css' %}"/>
+    {% block extrahead %}{% endblock %}
+  </head>
+  <body>
+
+    <header>
+      <h1>Ies Schute</h1>
+      <div id="login">
+        {% if user.is_authenticated %}
+        {% trans 'Logged in as' %} <b>{{user.username}}</b>
+        <a href="{% url 'admin:logout' %}">{% trans 'Log out' %}</a>
+	{% else %}
+        <a href="{% url 'admin:login' %}">{% trans 'Log in' %}</a>
+	{% endif %}
+      </div>
+    </header>
+
+    <nav>
+	  <ul>
+		{% block navigation %}
+		<li><a href="{% url 'homepage' %}">HOME</a></li>
+		<li><a href="{% url 'works_index' %}">Works</a></li>
+		<li><a href="{% url 'latest' %}">Latest</a></li>
+		{% for page in pages %}
+		<li><a href="{{page.get_absolute_url}}">{{page.name}}</a></li>
+		{% endfor %}
+	  </ul>
+      {% endblock %}
+    </nav>
+
+    <article>
+      {% block content %}
+      {% endblock %}
+    </article>
+
+    <footer>
+    </footer>
+
+    {% block extrascript %}{% endblock %}
+  </body>
+</html>
