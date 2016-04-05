@@ -9,13 +9,18 @@ DEBUG = True
 ALLOWED_HOSTS = []
 ROOT_URLCONF = 'project.urls'
 WSGI_APPLICATION = 'project.wsgi.application'
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'nl'
 TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_L10N = True
 USE_TZ = True
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(PROJECT_DIR, 'static')]
+MEDIA_URL = '/media/'
+MEDIA_ROOT = '/srv/iesschute/uploads'
+LOCALE_PATHS = [os.path.join(BASE_DIR, 'locale')]
 
 INSTALLED_APPS = [
     'django.contrib.admin',

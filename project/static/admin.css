@@ -1,0 +1,46 @@
+#header {
+  background: black !important;
+}
+
+#header * {
+  color: white !important;
+}
+
+div.breadcrumbs {
+  display: none;
+}
+
+ul.object-tools {
+  display: none;
+}
+
+.submit-row {
+  text-align: left !important;
+  background: none !important;
+  border: none !important;
+  padding-left: 176px !important;
+}
+
+.submit-row input {
+  float: none !important;
+  margin-right: 0.5em !important;
+  background: #B2B2B2;
+}
+
+input.default {
+  background: #E84C68 !important;
+}
+input.default:hover {
+  background: #A43549 !important;
+}
+
+.submit-row a.deletelink {
+  display: inline-block !important;
+  background: none !important;
+  color: #B5B5B5 !important;
+  font-size: 0.75em;
+}
+
+.button.default, input[type=submit].default, .submit-row input.default {
+  float: none !important;
+}

@@ -19,9 +19,9 @@
       <div id="login">
         {% if user.is_authenticated %}
         {% trans 'Logged in as' %} <b>{{user.username}}</b>
-        <a href="{% url 'admin:logout' %}">{% trans 'Log out' %}</a>
+        <a href="{% url 'logout' %}">{% trans 'Log out' %}</a>
 	{% else %}
-        <a href="{% url 'admin:login' %}">{% trans 'Log in' %}</a>
+        <a href="{% url 'login' %}">{% trans 'Log in' %}</a>
 	{% endif %}
       </div>
     </header>
