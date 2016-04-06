@@ -3,7 +3,7 @@ from django.conf.urls import url, include
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.auth.views import login, logout
-import works.urls, pages.urls, latest.urls
+import works.urls, pages.urls, latest.urls, contact.urls
 
 urlpatterns = [
     url(r'^login/$', login, name='login'),
@@ -11,6 +11,7 @@ urlpatterns = [
     url(r'^admin/', include(admin.site.urls)),
     url(r'^works/', include(works.urls)),
     url(r'^latest/', include(latest.urls)),
+    url(r'^contact/', include(contact.urls)),
     url(r'^', include(pages.urls)),
 ]
 

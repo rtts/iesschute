@@ -2,14 +2,10 @@
 
 {% block content %}
 
-{% if user.is_staff %}
-<a class="editlink" href="{% url 'admin:pages_page_change' page.pk %}">Bewerk deze pagina</a>
-{% endif %}
-
-{{page.content}}
-
 {% if page.image %}
 <img src="{{page.image.url}}" />
 {% endif %}
+
+{{page.content|safe}}
 
 {% endblock %}

@@ -2,11 +2,12 @@ from django.db import models
 from django.utils.translation import ugettext_lazy as _
 from django.utils.text import slugify
 from django.core.urlresolvers import reverse
+from ckeditor.fields import RichTextField
 
 class Page(models.Model):
     slug = models.SlugField(unique=True, blank=True, editable=False)
     name = models.CharField(_('name'), blank=True, max_length=255)
-    content = models.TextField(_('content'), blank=True)
+    content = RichTextField(_('content'), blank=True)
     image = models.ImageField(_('image'), blank=True)
 
     def __str__(self):

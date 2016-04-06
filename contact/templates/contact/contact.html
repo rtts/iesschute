@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<form id="contactform" action="" method="POST">
+  <table><tr>
+    <td><label for="afzender">Uw emailadres:</label></td>
+    <td><input id="afzender" name="email" type="email"></td>
+  </tr><tr>
+    <td><label for="bericht">Uw bericht:</label></td>
+    <td><textarea cols="40" id="bericht" name="body" rows="10"></textarea></td>
+  </tr><tr>
+    <td></td>
+    <td>
+	  <input type="submit" value="Verzend">
+	  <p>Uw bericht wordt verzonden naar <a href="mailto:ies@iesschute.nl">ies@iesschute.nl</a></p>
+	</td>
+  </tr></table>
+</form>
+{% endblock %}

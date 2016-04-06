@@ -19,8 +19,23 @@ LOGIN_REDIRECT_URL = '/'
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(PROJECT_DIR, 'static')]
 MEDIA_URL = '/media/'
-MEDIA_ROOT = '/srv/iesschute/uploads'
+MEDIA_ROOT = '/srv/iesschute'
 LOCALE_PATHS = [os.path.join(BASE_DIR, 'locale')]
+CKEDITOR_JQUERY_URL = STATIC_URL + '/jquery.min.js'
+
+CKEDITOR_CONFIGS = {
+    'default': {
+        'removePlugins': 'elementspath',
+        'contentsCss': STATIC_URL + 'ckeditor.css',
+        'toolbar': 'Custom',
+        'toolbar_Custom': [
+            ['Bold', 'Italic', 'Underline'],
+            ['NumberedList', 'BulletedList', 'Blockquote'],
+            ['JustifyLeft', 'JustifyCenter', 'JustifyRight'],
+            ['Link', 'Unlink'],
+        ]
+    }
+}
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -29,9 +44,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_cleanup',
+    'ckeditor',
     'works',
     'latest',
     'pages',
+    'contact',
 ]
 
 MIDDLEWARE_CLASSES = [

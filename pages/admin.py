@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.shortcuts import redirect
+from django.forms import ModelForm
 from .models import *
 
 class FunkySaveAdmin(object):
@@ -22,6 +23,15 @@ class FunkySaveAdmin(object):
     save_on_top = True
     show_save_and_add_another = False
 
+class HomepageForm(ModelForm):
+    class Meta:
+        model = Page
+        fields = ['content', 'image']
+
 @admin.register(Page)
 class PageAdmin(FunkySaveAdmin, admin.ModelAdmin):
     save_on_top = False
+    def get_form(self, request, page=None, **kwargs):
+        if page.name == '':
+            kwargs['form'] = HomepageForm
+        return super(PageAdmin, self).get_form(request, page, **kwargs)
