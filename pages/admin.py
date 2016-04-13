@@ -35,7 +35,7 @@ class PageAdmin(FunkySaveAdmin, admin.ModelAdmin):
     save_on_top = False
     list_display = ['name', 'truncated_content']
     def get_form(self, request, page=None, **kwargs):
-        if page.name == '':
+        if page and page.name == '':
             kwargs['form'] = HomepageForm
         return super(PageAdmin, self).get_form(request, page, **kwargs)
 
