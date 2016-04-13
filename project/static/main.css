@@ -100,9 +100,9 @@ form input[type=email], form textarea {
   padding: 0.5em;
   margin: 0;
   background: #fff;
-  border: 2px inset #ddd; }
+  border: 1px inset #ddd; }
 form input:focus, form textarea:focus {
-  outline: 2px solid #565656; }
+  outline: 1px solid #565656; }
 form input, form textarea {
   font-family: Verdana, Tahoma, Geneva, sans-serif;
   letter-spacing: 0.05em;

@@ -129,12 +129,12 @@ form {
     padding: 0.5em;
     margin: 0;
     background: #fff;
-	border: 2px inset #ddd;
+    border: 1px inset #ddd;
   }
 
   input:focus, textarea:focus {
-	outline: 2px solid $form-color;
-  }
+                 outline: 1px solid $form-color;
+               }
 
   input, textarea {
     font-family: $font-family;

@@ -22,6 +22,8 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = '/srv/iesschute'
 LOCALE_PATHS = [os.path.join(BASE_DIR, 'locale')]
 CKEDITOR_JQUERY_URL = STATIC_URL + '/jquery.min.js'
+if DEBUG:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 CKEDITOR_CONFIGS = {
     'default': {

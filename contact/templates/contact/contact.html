@@ -2,6 +2,7 @@
 
 {% block content %}
 <form id="contactform" action="" method="POST">
+  {% csrf_token %}
   <table><tr>
     <td><label for="afzender">Uw emailadres:</label></td>
     <td><input id="afzender" name="email" type="email"></td>
