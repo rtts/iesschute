@@ -24,5 +24,6 @@ class Page(models.Model):
         super(Page, self).save(*args, **kwargs)
 
     class Meta:
+        ordering = ['name']
         verbose_name = _('Page')
         verbose_name_plural = _('Pages')

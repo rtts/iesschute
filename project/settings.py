@@ -19,7 +19,8 @@ LOGIN_REDIRECT_URL = '/'
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(PROJECT_DIR, 'static')]
 MEDIA_URL = '/media/'
-MEDIA_ROOT = '/srv/iesschute'
+MEDIA_ROOT = '/srv/iesschute/media'
+STATIC_ROOT = '/srv/iesschute/static'
 LOCALE_PATHS = [os.path.join(BASE_DIR, 'locale')]
 CKEDITOR_JQUERY_URL = STATIC_URL + '/jquery.min.js'
 if DEBUG:
@@ -84,6 +85,7 @@ TEMPLATES = [
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
+        'USER': 'iesschute',
         'NAME': 'iesschute',
     }
 }
