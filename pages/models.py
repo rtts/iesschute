@@ -11,7 +11,10 @@ class Page(models.Model):
     image = models.ImageField(_('image'), blank=True)
 
     def __str__(self):
-        return self.content
+        if self.slug:
+            return self.name
+        else:
+            return 'Homepage'
 
     def get_absolute_url(self):
         if self.slug:

@@ -22,7 +22,6 @@ class FunkySaveAdmin(object):
         else:
             return super(FunkySaveAdmin, self).response_change(request, obj)
 
-    save_on_top = True
     show_save_and_add_another = False
 
 class HomepageForm(ModelForm):
@@ -32,8 +31,7 @@ class HomepageForm(ModelForm):
 
 @admin.register(Page)
 class PageAdmin(FunkySaveAdmin, admin.ModelAdmin):
-    save_on_top = False
-    list_display = ['name', 'truncated_content']
+    list_display = ['__str__', 'truncated_content']
     def get_form(self, request, page=None, **kwargs):
         if page and page.name == '':
             kwargs['form'] = HomepageForm

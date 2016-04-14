@@ -34,8 +34,19 @@
         {% else %}
 		<li><a href="{% url 'homepage' %}">Home</a></li>
         {% endif %}
+
+		{% if current_url == 'works' %}
+		<li><a class="current" href="{% url 'works_index' %}">Works</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_changelist' %}">✍</a>{% endif %}</li>
+		{% else %}
 		<li><a href="{% url 'works_index' %}">Works</a></li>
+		{% endif %}
+
+		{% if current_url == 'latest' %}
+		<li><a class="current" href="{% url 'latest' %}">Latest</a>{% if user.is_staff %} <a class="editlink" href="">✍</a>{% endif %}</li>
+		{% else %}
 		<li><a href="{% url 'latest' %}">Latest</a></li>
+		{% endif %}
+
 		{% for p in pages %}
         {% if p == page  %}
 		<li><a class="current" href="{{p.get_absolute_url}}">{{p.name}}</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:pages_page_change' p.pk %}">✍</a>{% endif %}</li>
@@ -48,7 +59,7 @@
         {% else %}
 		<li><a href="{% url 'contact' %}">Contact</a></li>
         {% endif %}
-        {% if user.is_authenticated %}
+        {% if user.is_staff %}
         <li><a class="addlink" href="{% url 'admin:pages_page_add' %}">+</a></li>
         {% endif %}
       </ul>

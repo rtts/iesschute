@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<ul class="blocks">
+  {% for work in works %}
+  <li><a href="{% url 'work' work.order %}">{{work}}</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_change' work.pk %}">✍</a>{% endif %}</li>
+  {% endfor %}
+  {% if request.user.is_staff %}
+  <li><a class="addlink" href="{% url 'admin:works_work_add' %}">+</a></li>
+  {% endif %}
+</ul>
+
+{% endblock %}

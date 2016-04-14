@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<ul class="blocks">
+  {% for cat in categories %}
+  <li><a href="{% url 'category' cat.name %}">{{cat.name}}</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_category_change' cat.pk %}">✍</a>{% endif %}</li>
+  {% endfor %}
+  {% if request.user.is_staff %}
+  <li><a class="addlink" href="{% url 'admin:works_category_add' %}">+</a></li>
+  {% endif %}
+</ul>
+{% endblock %}

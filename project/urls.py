@@ -21,3 +21,4 @@ urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 admin.site.site_header = 'Beheerdersinterface'
 admin.site.site_title = 'Beheerdersinterface'
 admin.site.site_url = None
+admin.site.index_title = 'Overzicht'
