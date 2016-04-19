@@ -1,13 +1,16 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
+<hr>
+<h1 class='pagetitle'>{{category.name}}{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_changelist' %}?category__id__exact={{category.pk}}">✍</a>{% endif %}</h1>
 
 <ul class="blocks">
   {% for work in works %}
-  <li><a href="{% url 'work' work.order %}">{{work}}</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_change' work.pk %}">✍</a>{% endif %}</li>
+  <li style="background-image: url('{{work.image.url}}')"><a href="{% url 'work' work.category work.order %}"><img src="{% static 'empty.gif' %}" width="150" height="150">{{work}}</a></li>
   {% endfor %}
   {% if request.user.is_staff %}
-  <li><a class="addlink" href="{% url 'admin:works_work_add' %}">+</a></li>
+  <li style="background-image: url('{% static 'cross.png' %}')"><a class="addwork" href="{% url 'admin:works_work_add' %}"><img src="{% static 'empty.gif' %}" width="150" height="143">+</a></li>
   {% endif %}
 </ul>
 

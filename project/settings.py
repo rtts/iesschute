@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'latest',
     'pages',
     'contact',
+#    'debug_toolbar',
 ]
 
 MIDDLEWARE_CLASSES = [

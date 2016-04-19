@@ -36,7 +36,7 @@
         {% endif %}
 
 		{% if current_url == 'works' %}
-		<li><a class="current" href="{% url 'works_index' %}">Works</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_changelist' %}">✍</a>{% endif %}</li>
+		<li><a class="current" href="{% url 'works_index' %}">Works</a></li>
 		{% else %}
 		<li><a href="{% url 'works_index' %}">Works</a></li>
 		{% endif %}

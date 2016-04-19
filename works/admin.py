@@ -23,26 +23,23 @@ class FunkySaveAdmin(object):
         else:
             return super(FunkySaveAdmin, self).response_change(request, obj)
 
-class InlinePhoto(admin.TabularInline):
-    model = Photo
-    fields = ['order', 'file', 'image_tag']
-    readonly_fields = ['image_tag']
-    extra = 1
-
-    def image_tag(self, img):
-        return mark_safe('<img height="100" src="{}">'.format(img.file.url))
-    image_tag.short_description = 'huidige afbeelding'
-
 @admin.register(Work)
 class WorkAdmin(FunkySaveAdmin, admin.ModelAdmin):
-    inlines = [InlinePhoto]
-    list_display = ['order', 'title', 'truncated_description', 'date']
+    exclude = ['order']
+    list_display = ['order', 'title', 'category', 'truncated_description', 'date']
     list_display_links = ['title']
     list_filter = ['category', 'date']
     list_editable = ['order']
     formfield_overrides = {
         models.PositiveIntegerField: {'widget': forms.NumberInput},
     }
+
+    def add_view(self, request, *args, extra_context={}, **kwargs):
+        extra_context['addmoreworks'] = True
+        return super(WorkAdmin, self).add_view(request, *args, extra_context=extra_context, **kwargs)
+    def change_view(self, request, *args, extra_context={}, **kwargs):
+        extra_context['addmoreworks'] = True
+        return super(WorkAdmin, self).change_view(request, *args, extra_context=extra_context, **kwargs)
 
     def truncated_description(self, work):
         s = strip_tags(work.description)

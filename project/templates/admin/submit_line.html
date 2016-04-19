@@ -1,9 +1,9 @@
-{% load i18n admin_urls %}
+{% load admin_urls %}
 <div class="submit-row">
-  {% if show_save %}<input type="submit" value="Opslaan >" class="default" name="_save" />{% endif %}
-  {% if show_save %}<input type="submit" value="< Opslaan en naar de lijst" name="_gobacktoadmin" />{% endif %}
+  {% if show_save %}<input type="submit" value="Opslaan" class="default" name="_save" />{% endif %}
   {% if show_delete_link %}
   {% url opts|admin_urlname:'delete' original.pk|admin_urlquote as delete_url %}
-  <a href="{% add_preserved_filters delete_url %}" class="deletelink">{% trans "Delete" %}</a>
+  <p class="deletelink-box"><a href="{% add_preserved_filters delete_url %}" class="deletelink">Verwijderen</a></p>
   {% endif %}
+  {% if opts.label == 'works.Work' %}<input type="submit" value="Opslaan en nog een werk toevoegen" name="_addanother" />{% endif %}
 </div>

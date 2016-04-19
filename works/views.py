@@ -23,10 +23,21 @@ def category(request, name):
         'works': category.works.all(),
     })
 
-def work(request, order):
+def work(request, category, order):
+    category = get_object_or_404(Category, name=category)
     pages = Page.objects.exclude(slug='')
-    work = get_object_or_404(Work, order=order)
+    work = get_object_or_404(Work, order=order, category=category)
+    try:
+        previous = Work.objects.get(order=work.order-1, category=category)
+    except Work.DoesNotExist:
+        previous = None
+    try:
+        next = Work.objects.get(order=work.order+1, category=category)
+    except Work.DoesNotExist:
+        next = None
     return render(request, 'works/work.html', {
+        'previous': previous,
+        'next': next,
         'current_url': 'works',
         'pages': pages,
         'work': work,

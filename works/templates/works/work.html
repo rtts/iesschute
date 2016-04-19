@@ -1,5 +1,23 @@
 {% extends 'base.html' %}
 
 {% block content %}
-Details van werk {{work}}
+
+<div class="work_detail">
+  <img src="{{work.image.url}}"><br>
+  {{work.title}}{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_change' work.pk %}">✍</a>{% endif %}
+  <br>
+  {% if work.date %}
+  {{work.date}}
+  {% else %}
+  &nbsp;
+  {% endif %}
+
+  {% if previous %}
+  <a class="previous" href="{{previous.get_absolute_url}}">← Previous</a>
+  {% endif %}
+  {% if next %}
+  <a class="next" href="{{next.get_absolute_url}}">Next →</a>
+  {% endif %}
+</div>
+
 {% endblock %}

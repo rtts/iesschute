@@ -1,13 +1,37 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
 
-<ul class="blocks">
+<table class='categories'>
   {% for cat in categories %}
-  <li><a href="{% url 'category' cat.name %}">{{cat.name}}</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_category_change' cat.pk %}">✍</a>{% endif %}</li>
+  <tr>
+	<td>
+	  {% if cat.image %}
+	  <div style="background-image: url('{{cat.image.url}}')">
+		<a href="{% url 'category' cat.name %}"><img width="150" height="150" src="{% static 'empty.gif' %}"></a>
+	  </div>
+	  {% else %}
+	  <a href="{% url 'category' cat.name %}"><img class="default" width="150" height="150" src="{% static 'cross.png' %}"></a>
+	  {% endif %}
+	</td>
+	<td>
+	  <h1 class="pagetitle"><a href="{% url 'category' cat.name %}">{{cat.name}}</a></h1>
+	  {{cat.description|safe}}
+	  {% if user.is_staff %}<a class="editlink" href="{% url 'admin:works_category_change' cat.pk %}">✍</a>{% endif %}
+	</td>
+  </tr>
   {% endfor %}
   {% if request.user.is_staff %}
-  <li><a class="addlink" href="{% url 'admin:works_category_add' %}">+</a></li>
+  <tr>
+	<td>
+	  <a href="{% url 'admin:works_category_add' %}"><img class="default" width="150" height="150" src="{% static 'cross.png' %}"></a>
+	</td>
+	<td>
+	  <h1 class="pagetitle"><a class="addlink" href="{% url 'admin:works_category_add' %}">+</a></h1>
+	</td>
+  </tr>
   {% endif %}
-</ul>
+</table>
+
 {% endblock %}

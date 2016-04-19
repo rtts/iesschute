@@ -4,64 +4,49 @@ from django.core.urlresolvers import reverse
 from ckeditor.fields import RichTextField
 
 class Category(models.Model):
-    name = models.SlugField('naam')
+    name = models.SlugField('naam', unique=True)
+    image = models.ImageField('afbeelding', blank=True, help_text='Deze afbeelding verschijnt in het overzicht van de categorieën')
+    description = RichTextField('beschrijving', blank=True)
 
     def __str__(self):
         return self.name
 
+    # Return the category index
     def get_absolute_url(self):
-        return reverse('category', args=[self.name])
+        return reverse('works_index')
 
     class Meta:
+        ordering = ['name']
         verbose_name = 'categorie'
         verbose_name_plural = 'categorieën'
 
 class Work(models.Model):
     order = models.PositiveIntegerField('positie', default=0)
-    title = models.CharField('titel', max_length=255)
     category = models.ForeignKey(Category, verbose_name='categorie', related_name='works')
+    title = models.CharField('titel', max_length=255)
+    image = models.ImageField('afbeelding')
     description = RichTextField('beschrijving', blank=True)
     date = models.DateField('datum', blank=True, null=True)
 
     def __str__(self):
         return self.title
 
+    # Returns the category page
     def get_absolute_url(self):
-        return reverse('work', args=[self.order])
+        return reverse('category', args=[self.category])
 
     def save(self, *args, **kwargs):
-        reorder(self, Work.objects.all(), self.pk is None)
+        reorder(self, self.category.works.all(), self.pk is None)
         super(Work, self).save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
-        reorder(self, Work.objects.all(), True)
+        reorder(self, self.category.works.all(), True)
         super(Work, self).delete(*args, **kwargs)
 
     class Meta:
         ordering = ['order']
         verbose_name = 'werk'
         verbose_name_plural = 'werken'
-
-class Photo(models.Model):
-    order = models.PositiveIntegerField('positie', default=0)
-    work = models.ForeignKey(Work, related_name='photos')
-    file = models.ImageField('bestand')
-
-    def __str__(self):
-        return ''
-
-    def save(self, *args, **kwargs):
-        reorder(self, self.work.photos.all(), self.pk is None)
-        super(Photo, self).save(*args, **kwargs)
-
-    def delete(self, *args, **kwargs):
-        reorder(self, self.work.photos.all(), True)
-        super(Photo, self).delete(*args, **kwargs)
-
-    class Meta:
-        ordering = ['order']
-        verbose_name = 'foto'
-        verbose_name_plural = 'foto’s'
 
 def reorder(instance, queryset, new_object_or_deleted):
     orderfield = instance.__class__._meta.ordering[0]

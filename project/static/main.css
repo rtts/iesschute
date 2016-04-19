@@ -18,6 +18,21 @@ body {
 a {
   color: #E84C68; }
 
+hr {
+  border: none;
+  border-bottom: 1px solid #bbb; }
+
+h1.pagetitle {
+  margin: 1.7em 0;
+  padding: 0; }
+
+h1.pagetitle, h1.pagetitle a {
+  text-transform: uppercase;
+  font-weight: normal;
+  letter-spacing: .1em;
+  color: #565656;
+  text-decoration: none; }
+
 header h1 {
   font-family: "Montserrat Alternates", Verdana, Tahoma, Geneva, sans-serif;
   font-weight: normal;
@@ -66,7 +81,7 @@ nav {
   font-size: 0.8em; }
 
 a.editlink, a.addlink {
-  color: #E84C68;
+  color: #E84C68 !important;
   text-decoration: none;
   transform: scale(1.5);
   display: inline-block; }
@@ -75,8 +90,13 @@ article {
   width: 100%;
   max-width: 982px;
   margin: 3em auto; }
-  article img {
+  article img.banner {
     width: 100%; }
+  article p {
+    width: 85%; }
+    @media (max-width: 500px) {
+      article p {
+        width: auto; } }
 
 form label {
   display: inline-block;
@@ -129,12 +149,61 @@ ul.blocks {
   ul.blocks li {
     vertical-align: top;
     box-sizing: border-box;
-    padding: 0.5em;
+    padding: 0;
     margin-right: 3em;
     margin-bottom: 3em;
-    width: 10em;
-    height: 10em;
+    width: 150px;
+    height: 150px;
     display: inline-block;
-    border: 1px solid #bbb; }
+    border: 1px solid #bbb;
+    text-align: center;
+    background-size: cover;
+    background-position: center; }
+    ul.blocks li a {
+      display: block;
+      width: 100%;
+      height: 100%; }
+    ul.blocks li a.addwork {
+      font-size: 1.5em;
+      text-decoration: none;
+      color: #E84C68 !important; }
+
+table.categories {
+  border-collapse: collapse; }
+  table.categories td {
+    padding: 2em;
+    padding-left: 0;
+    vertical-align: top;
+    border-top: 1px solid #bbb; }
+    table.categories td div {
+      width: 150px;
+      height: 150px;
+      background-position: center;
+      background-size: cover; }
+    table.categories td img.default {
+      border: 1px solid #bbb; }
+    table.categories td h1 {
+      margin: 0;
+      padding: 0; }
+  @media (max-width: 500px) {
+    table.categories td:first-child {
+      display: none; } }
+
+div.work_detail {
+  width: 100%;
+  max-width: 500px;
+  display: inline-block;
+  text-align: center;
+  position: relative; }
+  div.work_detail img {
+    width: 100%; }
+  div.work_detail a.previous, div.work_detail a.next {
+    position: absolute;
+    bottom: 0;
+    text-decoration: none; }
+  div.work_detail a.previous {
+    left: 0; }
+  div.work_detail a.next {
+    right: 0; }
 
 /*# sourceMappingURL=main.css.map */
