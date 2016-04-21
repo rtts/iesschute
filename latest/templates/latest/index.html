@@ -2,6 +2,18 @@
 
 {% block content %}
 
-Under construction
+{% for m in messages %}
+<div class="message">
+  {% if forloop.first and user.is_staff %}
+  <a class="addlink" href="{% url 'admin:latest_message_add' %}">+</a>
+  {% endif %}
+  {% if m.image %}<img src="{{m.image.url}}">{% endif %}
+  <div class="messageheader"{% if not m.image %} style="margin-left:0"{% endif %}>
+	<h1>{{m.title}}{% if user.is_staff %} <a class="editlink" href="{% url 'admin:latest_message_change' m.pk %}">✍</a>{% endif %}</h1>
+	<h2>{{m.date}}</h2>
+  </div>
+  {{m.body|safe}}
+</div>
+{% endfor %}
 
 {% endblock %}

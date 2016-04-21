@@ -13,10 +13,10 @@
   {% endif %}
 
   {% if previous %}
-  <a class="previous" href="{{previous.get_absolute_url}}">← Previous</a>
+  <a class="previous" href="{% url 'work' previous.category previous.order %}">← Previous</a>
   {% endif %}
   {% if next %}
-  <a class="next" href="{{next.get_absolute_url}}">Next →</a>
+  <a class="next" href="{% url 'work' next.category next.order %}">Next →</a>
   {% endif %}
 </div>
 

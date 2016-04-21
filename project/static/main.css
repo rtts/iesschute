@@ -22,25 +22,49 @@ hr {
   border: none;
   border-bottom: 1px solid #bbb; }
 
-h1.pagetitle {
-  margin: 1.7em 0;
+h1 {
+  margin: 0;
+  margin-top: 1.6em;
   padding: 0; }
 
-h1.pagetitle, h1.pagetitle a {
+h1, h1 a {
   text-transform: uppercase;
   font-weight: normal;
   letter-spacing: .1em;
   color: #565656;
   text-decoration: none; }
 
-header h1 {
+h2 {
+  font-weight: normal;
+  font-size: 1.25em;
+  font-style: italic;
+  margin: 0;
+  padding: 0;
+  color: darkgray; }
+
+header h1, header h2 {
+  white-space: nowrap;
+  display: inline-block;
   font-family: "Montserrat Alternates", Verdana, Tahoma, Geneva, sans-serif;
   font-weight: normal;
   font-size: 5em;
+  text-transform: none;
+  letter-spacing: 0;
   color: rgba(0, 0, 0, 0.65);
   text-shadow: 1px 1.5px 3px #f7f7f7, 0 0 0 #bbb;
   margin: 0;
-  padding: 0; }
+  padding: 0;
+  margin-right: 0.3em; }
+  @media (max-width: 500px) {
+    header h1, header h2 {
+      font-size: 4em; } }
+header h2 {
+  font-family: Verdana, Tahoma, Geneva, sans-serif;
+  font-size: 2em;
+  font-style: italic; }
+  @media (max-width: 700px) {
+    header h2 {
+      display: none; } }
 
 ::-moz-selection {
   background: #5af;
@@ -145,13 +169,14 @@ form input[type=submit]:active {
 ul.blocks {
   padding: 0;
   margin: 0;
+  margin-top: 3em;
   list-style: none; }
   ul.blocks li {
     vertical-align: top;
     box-sizing: border-box;
     padding: 0;
-    margin-right: 3em;
-    margin-bottom: 3em;
+    margin-right: 4em;
+    margin-bottom: 4em;
     width: 150px;
     height: 150px;
     display: inline-block;
@@ -205,5 +230,35 @@ div.work_detail {
     left: 0; }
   div.work_detail a.next {
     right: 0; }
+
+div.message {
+  border: 1px solid #bbb;
+  padding: 2em;
+  position: relative;
+  margin-bottom: 4em; }
+  div.message a.addlink {
+    position: absolute;
+    top: 0;
+    right: -1.5em;
+    font-size: 1.5em; }
+  div.message div.messageheader {
+    margin-left: 17em; }
+    div.message div.messageheader h1 {
+      margin: 0; }
+    @media (max-width: 500px) {
+      div.message div.messageheader {
+        margin-left: 0; } }
+  div.message img {
+    float: left;
+    width: 15em;
+    margin-bottom: 2em; }
+    @media (max-width: 500px) {
+      div.message img {
+        display: none; } }
+  div.message p {
+    clear: both; }
+  @media (max-width: 500px) {
+    div.message {
+      padding: 1em; } }
 
 /*# sourceMappingURL=main.css.map */

@@ -1,9 +1,9 @@
-$text-gray: #333;
+$black: #333;
+$darkgray: #565656;
+$lightgray: #bbb;
 $background-color: #f7f7f7;
-$shadow-color: #bbb;
 $title-opacity: 0.65;
 $edit-red: #E84C68;
-$form-color: #565656;
 $font-family: Verdana, Tahoma, Geneva, sans-serif;
 $too_small: 500px;
 
@@ -19,7 +19,7 @@ body {
   font-family: $font-family;
   font-size: 13px;
   line-height: 1.6;
-  color: $text-gray;
+  color: $black;
   max-width: 982px;
   padding-top: 3em;
   margin: auto;
@@ -33,31 +33,58 @@ a {
 
 hr {
   border: none;
-  border-bottom: 1px solid $shadow_color;
+  border-bottom: 1px solid $lightgray;
 }
 
-h1.pagetitle {
-  margin: 1.7em 0;
+h1 {
+  margin: 0;
+  margin-top: 1.6em;
   padding: 0;
 }
 
-h1.pagetitle, h1.pagetitle a {
+h1, h1 a {
   text-transform: uppercase;
   font-weight: normal;
   letter-spacing: .1em;
-  color: $form-color;
+  color: $darkgray;
   text-decoration: none;
 }
 
+h2 {
+  font-weight: normal;
+  font-size: 1.25em;
+  font-style: italic;
+  margin: 0;
+  padding: 0;
+  color: darkgray;
+}
+
 header {
-  h1 {
+  h1, h2 {
+	white-space: nowrap;
+	display: inline-block;
     font-family: 'Montserrat Alternates', $font-family;
     font-weight: normal;
     font-size: 5em;
+	text-transform: none;
+	letter-spacing: 0;
     color: rgba(0,0,0,$title-opacity);
-    text-shadow: 1px 1.5px 3px $background-color, 0 0 0 $shadow_color;
+    text-shadow: 1px 1.5px 3px $background-color, 0 0 0 $lightgray;
     margin: 0;
     padding: 0;
+	margin-right: 0.3em;
+	@media (max-width: $too_small) {
+	  font-size: 4em;
+	}
+  }
+
+  h2 {
+	font-family: $font-family;
+	font-size: 2em;
+	font-style: italic;
+	@media (max-width: 700px) {
+	  display: none;
+	}
   }
 }
 
@@ -80,7 +107,7 @@ nav {
 
 	  a {
 		letter-spacing: 1.5px;
-		color: $text-gray;
+		color: $black;
 		font-weight: normal;
 		font-style: normal;
 		text-decoration: none;
@@ -159,7 +186,7 @@ form {
   }
 
   input:focus, textarea:focus {
-                 outline: 1px solid $form-color;
+                 outline: 1px solid $darkgray;
                }
 
   input, textarea {
@@ -169,7 +196,7 @@ form {
   }
 
   input[type=submit] {
-    background: $form-color;
+    background: $darkgray;
     border: none;
     color: white;
 	font-weight: bold;
@@ -189,18 +216,19 @@ form {
 ul.blocks {
   padding: 0;
   margin: 0;
+  margin-top: 3em;
   list-style: none;
 
   li {
 	vertical-align: top;
 	box-sizing: border-box;
 	padding: 0;
-	margin-right: 3em;
-	margin-bottom: 3em;
+	margin-right: 4em;
+	margin-bottom: 4em;
 	width: 150px;
 	height: 150px;
 	display: inline-block;
-	border: 1px solid $shadow_color;
+	border: 1px solid $lightgray;
 	text-align: center;
 	background-size: cover;
 	background-position: center;
@@ -224,7 +252,7 @@ table.categories {
 	padding: 2em;
 	padding-left: 0;
 	vertical-align: top;
-	border-top: 1px solid $shadow-color;
+	border-top: 1px solid $lightgray;
 
 	div {
 	  width: 150px;
@@ -234,7 +262,7 @@ table.categories {
 	}
 
 	img.default {
-	  border: 1px solid $shadow-color;
+	  border: 1px solid $lightgray;
 	}
 	h1 {
 	  margin: 0;
@@ -269,5 +297,45 @@ div.work_detail {
   }
   a.next {
 	right: 0;
+  }
+}
+
+div.message {
+  border: 1px solid $lightgray;
+  padding: 2em;
+  position: relative;
+  margin-bottom: 4em;
+
+  a.addlink {
+	position: absolute;
+	top: 0;
+	right: -1.5em;
+	font-size: 1.5em;
+  }
+
+  div.messageheader {
+	margin-left: 17em;
+	h1 {
+	  margin: 0;
+	}
+	@media (max-width: $too_small) {
+	  margin-left: 0;
+	}
+ }
+
+  img {
+	float: left;
+	width: 15em;
+	margin-bottom: 2em;
+	@media (max-width: $too_small) {
+	  display: none;
+	}
+  }
+
+  p {
+	clear: both;
+  }
+  @media (max-width: $too_small) {
+	padding: 1em;
   }
 }
