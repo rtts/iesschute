@@ -1,6 +1,8 @@
 from django.db import models
 from django.contrib import admin
 from django.shortcuts import redirect
+from django.utils.html import strip_tags
+from django.utils.safestring import mark_safe
 from .models import *
 
 class FunkySaveAdmin(object):

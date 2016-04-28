@@ -10,7 +10,7 @@ urlpatterns = [
     url(r'^logout/$', logout, name='logout'),
     url(r'^admin/', include(admin.site.urls)),
     url(r'^works/', include(works.urls)),
-    url(r'^latest/', include(latest.urls)),
+    url(r'^news/', include(latest.urls)),
     url(r'^contact/', include(contact.urls)),
     url(r'^', include(pages.urls)),
 ]
