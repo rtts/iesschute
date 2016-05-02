@@ -4,19 +4,29 @@ from django.core.urlresolvers import reverse
 from ckeditor.fields import RichTextField
 
 class Category(models.Model):
-    name = models.SlugField('naam', unique=True)
+    order = models.PositiveIntegerField('positie', default=0)
+    name = models.SlugField('naam in de URL', unique=True)
+    title = models.CharField('naam op de pagina', max_length=255)
     image = models.ImageField('afbeelding', blank=True, help_text='Deze afbeelding verschijnt in het overzicht van de categorieën')
     description = RichTextField('beschrijving', blank=True)
 
     def __str__(self):
-        return self.name
+        return self.title
 
     # Return the category index
     def get_absolute_url(self):
         return reverse('works_index')
 
+    def save(self, *args, **kwargs):
+        reorder(self, Category.objects.all(), self.pk is None)
+        super(Category, self).save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        reorder(self, Category.objects.all(), True)
+        super(Category, self).delete(*args, **kwargs)
+
     class Meta:
-        ordering = ['name']
+        ordering = ['order']
         verbose_name = 'categorie'
         verbose_name_plural = 'categorieën'
 

@@ -6,8 +6,9 @@
   <head>
     <title>{% block title %}Ies Schute{% endblock %}</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <!--[if lt IE 9]>
-        <script src="{% static 'html5shiv.js' %}"></script>
+    <script src="{% static 'html5shiv.js' %}"></script>
     <![endif]-->
     <link rel="stylesheet" type="text/css" href="{% static 'main.css' %}"/>
     {% block extrahead %}{% endblock %}
@@ -28,36 +29,36 @@
 
     <nav>
       <ul>
-		{% block navigation %}
+	{% block navigation %}
         {% if current_url == 'homepage' %}
-		<li><a class="current" href="{% url 'homepage' %}">Home</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:pages_page_change' page.pk %}">✍</a>{% endif %}</li>
+	<li><a class="current" href="{% url 'homepage' %}">Home</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:pages_page_change' page.pk %}">✍</a>{% endif %}</li>
         {% else %}
-		<li><a href="{% url 'homepage' %}">Home</a></li>
+	<li><a href="{% url 'homepage' %}">Home</a></li>
         {% endif %}
 
-		{% if current_url == 'works' %}
-		<li><a class="current" href="{% url 'works_index' %}">Works</a></li>
-		{% else %}
-		<li><a href="{% url 'works_index' %}">Works</a></li>
-		{% endif %}
+	{% if current_url == 'works' %}
+	<li><a class="current" href="{% url 'works_index' %}">Works</a></li>
+	{% else %}
+	<li><a href="{% url 'works_index' %}">Works</a></li>
+	{% endif %}
 
-		{% if current_url == 'latest' %}
-		<li><a class="current" href="{% url 'latest' %}">News</a></li>
-		{% else %}
-		<li><a href="{% url 'latest' %}">News</a></li>
-		{% endif %}
+	{% if current_url == 'latest' %}
+	<li><a class="current" href="{% url 'latest' %}">News</a></li>
+	{% else %}
+	<li><a href="{% url 'latest' %}">News</a></li>
+	{% endif %}
 
-		{% for p in pages %}
+	{% for p in pages %}
         {% if p == page  %}
-		<li><a class="current" href="{{p.get_absolute_url}}">{{p.name}}</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:pages_page_change' p.pk %}">✍</a>{% endif %}</li>
-        {% else %}
-		<li><a href="{{p.get_absolute_url}}">{{p.name}}</a></li>
-		{% endif %}
-		{% endfor %}
+	<li><a class="current" href="{{p.get_absolute_url}}">{{p.name}}</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:pages_page_change' p.pk %}">✍</a>{% endif %}</li>
+        {% elif p.slug != 'contact' %}
+	<li><a href="{{p.get_absolute_url}}">{{p.name}}</a></li>
+	{% endif %}
+	{% endfor %}
         {% if current_url == 'contact' %}
-		<li><a class="current" href="{% url 'contact' %}">Contact</a></li>
+	<li><a class="current" href="{% url 'contact' %}">Contact</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:pages_page_change' contactpage.pk %}">✍</a>{% endif %}</li>
         {% else %}
-		<li><a href="{% url 'contact' %}">Contact</a></li>
+	<li><a href="{% url 'contact' %}">Contact</a></li>
         {% endif %}
         {% if user.is_staff %}
         <li><a class="addlink" href="{% url 'admin:pages_page_add' %}">+</a></li>

@@ -3,7 +3,7 @@
 
 {% block content %}
 <hr>
-<h1 class='pagetitle'>{{category.name}}{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_changelist' %}?category__id__exact={{category.pk}}">✍</a>{% endif %}</h1>
+<h1 class='pagetitle'>{{category.title}}{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_changelist' %}?category__id__exact={{category.pk}}">✍</a>{% endif %}</h1>
 
 <ul class="blocks">
   {% for work in works %}

@@ -50,4 +50,4 @@ class WorkAdmin(FunkySaveAdmin, admin.ModelAdmin):
 
 @admin.register(Category)
 class CategoryAdmin(FunkySaveAdmin, admin.ModelAdmin):
-    list_display = ['name']
+    list_display = ['name', 'title']

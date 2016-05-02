@@ -20,7 +20,9 @@ def contact(request):
             return HttpResponseBadRequest('U heeft geen afzender en/of bericht ingevuld!')
 
     pages = Page.objects.exclude(slug='')
+    contactpage = Page.objects.get(slug='contact')
     return render(request, 'contact/contact.html', {
+        'contactpage': contactpage,
         'current_url': request.resolver_match.url_name,
         'pages': pages,
     })

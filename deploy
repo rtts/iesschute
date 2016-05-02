@@ -9,7 +9,7 @@ env.host_string = 'iesschute.created.today'
 # Transfer files
 print(red('\nTransferring files...', bold=True))
 env.user = 'www'
-local('rsync -av --delete ./ %s@%s:%s' % (env.user, env.host_string, project_name))
+local('rsync -rv --delete ./ %s@%s:%s' % (env.user, env.host_string, project_name))
 
 # Initialize virtualenv
 print(red('\nCreating the Python 3 virtualenv...', bold=True))
