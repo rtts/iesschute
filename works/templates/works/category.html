@@ -7,7 +7,7 @@
 
 <ul class="blocks">
   {% for work in works %}
-  <li style="background-image: url('{{work.image.url}}')"><a href="{% url 'work' work.category work.order %}"><img src="{% static 'empty.gif' %}" width="150" height="150">{{work}}</a></li>
+  <li style="background-image: url('{{work.image.url}}')"><a href="{% url 'work' work.category.name work.order %}"><img src="{% static 'empty.gif' %}" width="150" height="150">{{work}}</a></li>
   {% endfor %}
   {% if request.user.is_staff %}
   <li style="background-image: url('{% static 'cross.png' %}')"><a class="addwork" href="{% url 'admin:works_work_add' %}"><img src="{% static 'empty.gif' %}" width="150" height="143">+</a></li>

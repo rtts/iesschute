@@ -43,7 +43,7 @@ class Work(models.Model):
 
     # Returns the category page
     def get_absolute_url(self):
-        return reverse('category', args=[self.category])
+        return reverse('category', args=[self.category.name])
 
     def save(self, *args, **kwargs):
         reorder(self, self.category.works.all(), self.pk is None)

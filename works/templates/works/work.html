@@ -4,10 +4,10 @@
 
 <div class="work_detail">
   {% if previous %}
-  <a class="previous" href="{% url 'work' previous.category previous.order %}">← Previous</a>
+  <a class="previous" href="{% url 'work' previous.category.name previous.order %}">← Previous</a>
   {% endif %}
   {% if next %}
-  <a class="next" href="{% url 'work' next.category next.order %}">Next →</a>
+  <a class="next" href="{% url 'work' next.category.name next.order %}">Next →</a>
   {% endif %}
   <img src="{{work.image.url}}"><br>
   {{work.title}}{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_change' work.pk %}">✍</a>{% endif %}
