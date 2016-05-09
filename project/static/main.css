@@ -250,7 +250,8 @@ div.message {
     right: -1.5em;
     font-size: 1.5em; }
   div.message div.messageheader {
-    margin-left: 17em; }
+    margin-left: 17em;
+    margin-bottom: 1em; }
     div.message div.messageheader h1 {
       margin: 0; }
     @media (max-width: 500px) {
@@ -262,7 +263,8 @@ div.message {
     margin-bottom: 2em; }
     @media (max-width: 500px) {
       div.message img {
-        display: none; } }
+        float: none;
+        display: block; } }
   div.message p {
     clear: both; }
   @media (max-width: 500px) {

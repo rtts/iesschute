@@ -323,6 +323,7 @@ div.message {
 
   div.messageheader {
     margin-left: 17em;
+    margin-bottom: 1em;
     h1 {
       margin: 0;
     }
@@ -336,7 +337,8 @@ div.message {
     width: 15em;
     margin-bottom: 2em;
     @media (max-width: $too_small) {
-      display: none;
+      float: none;
+      display: block;
     }
   }
 
