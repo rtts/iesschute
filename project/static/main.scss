@@ -6,6 +6,7 @@ $title-opacity: 0.65;
 $edit-red: #E84C68;
 $font-family: Verdana, Tahoma, Geneva, sans-serif;
 $too_small: 500px;
+$border: 1px solid $lightgray;
 
 body {
   font-family: $font-family;
@@ -28,7 +29,7 @@ a {
 
 hr {
   border: none;
-  border-bottom: 1px solid $lightgray;
+  border-bottom: $border;
 }
 
 h1 {
@@ -137,6 +138,7 @@ article {
   width: 100%;
   max-width: 982px;
   margin: 3em auto;
+  margin-bottom: 0;
 
   img.banner {
     width: 100%;
@@ -278,26 +280,31 @@ table.categories {
 }
 
 div.work_detail {
-  display: inline-block;
   text-align: center;
-  position: relative;
-  margin-top: 1em;
+  margin-top: 3em;
 
-  img {
+  div.image-container {
+    position: relative;
+    box-sizing: border-box;
     height: 500px;
-    height: calc(100vh - 250px);
-    @media (max-width: 800px), (max-height: 500px) {
-      height: auto;
-      width: 100%;
-    }
-  }
-  @media (max-width: 800px), (max-height: 500px) {
+    height: calc(100vh - 275px);
+    min-height: 250px;
     width: 100%;
+    border: $border;
+    margin-bottom: 5px;
+    padding: 1em;
+    div.image {
+      width: 100%;
+      height: 100%;
+      background-position: center;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
   }
 
   a.previous, a.next {
     position: absolute;
-    top: -28px;
+    bottom: -2em;
     text-decoration: none;
   }
   a.previous {

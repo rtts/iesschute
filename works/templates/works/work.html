@@ -3,13 +3,15 @@
 {% block content %}
 
 <div class="work_detail">
-  {% if previous %}
-  <a class="previous" href="{% url 'work' previous.category.name previous.order %}">← Previous</a>
-  {% endif %}
-  {% if next %}
-  <a class="next" href="{% url 'work' next.category.name next.order %}">Next →</a>
-  {% endif %}
-  <img src="{{work.image.url}}"><br>
+  <div class="image-container">
+    {% if previous %}
+    <a class="previous" href="{% url 'work' previous.category.name previous.order %}">← Previous</a>
+    {% endif %}
+    {% if next %}
+    <a class="next" href="{% url 'work' next.category.name next.order %}">Next →</a>
+    {% endif %}
+    <div class="image" style="background-image: url({{work.image.url}})"></div>
+  </div>
   {{work.title}}{% if user.is_staff %} <a class="editlink" href="{% url 'admin:works_work_change' work.pk %}">✍</a>{% endif %}
   <br>
   {% if work.date %}
