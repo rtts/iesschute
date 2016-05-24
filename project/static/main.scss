@@ -250,6 +250,12 @@ ul.blocks {
 
 table.categories {
   border-collapse: collapse;
+  width: 100%;
+
+  td:first-child {
+    width: 1px;
+  }
+
   td {
     padding: 2em;
     padding-left: 0;
@@ -290,7 +296,7 @@ div.work_detail {
     height: calc(100vh - 275px);
     min-height: 250px;
     width: 100%;
-    border: $border;
+    //border: $border;
     margin-bottom: 5px;
     padding: 1em;
     div.image {
@@ -304,7 +310,7 @@ div.work_detail {
 
   a.previous, a.next {
     position: absolute;
-    bottom: -2em;
+    top: -2em;
     text-decoration: none;
   }
   a.previous {
@@ -316,8 +322,6 @@ div.work_detail {
 }
 
 div.message {
-  border: 1px solid $lightgray;
-  padding: 2em;
   position: relative;
   margin-bottom: 4em;
 
@@ -329,24 +333,16 @@ div.message {
   }
 
   div.messageheader {
-    margin-left: 17em;
     margin-bottom: 1em;
     h1 {
       margin: 0;
     }
-    @media (max-width: $too_small) {
-      margin-left: 0;
-    }
   }
 
   img {
-    float: left;
-    width: 15em;
+    width: 100%;
+    max-width: 600px;
     margin-bottom: 2em;
-    @media (max-width: $too_small) {
-      float: none;
-      display: block;
-    }
   }
 
   p {
@@ -355,4 +351,10 @@ div.message {
   @media (max-width: $too_small) {
     padding: 1em;
   }
+}
+
+iframe {
+  width: 100%;
+  height: calc(100vh - 235px);
+  border: $border;
 }

@@ -46,6 +46,7 @@ class WorkAdmin(FunkySaveAdmin, admin.ModelAdmin):
         if len(s) > 250:
             s = s[:250] + '...'
         return mark_safe(s)
+    
     truncated_description.short_description = 'beschrijving'
 
 @admin.register(Category)

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<table class='categories'>
+  {% for p in projects %}
+  <tr>
+    <td>
+      {% if p.iframe %}
+      <a href="{% url 'project' p.slug %}">
+        {% endif %}
+        {% if p.image %}
+        <div style="background-image: url('{{p.image.url}}')">
+	  <img width="150" height="150" src="{% static 'empty.gif' %}">
+        </div>
+        {% else %}
+        <img class="default" width="150" height="150" src="{% static 'cross.png' %}">
+        {% endif %}
+        {% if p.iframe %}
+      </a>
+      {% endif %}
+    </td>
+    <td>
+      {% if p.iframe %}
+      <h1 class="pagetitle"><a href="{% url 'project' p.slug %}">{{p.title}}</a></h1>
+      {% else %}
+      <h1 class="pagetitle">{{p.title}}</h1>
+      {% endif %}
+      {{p.description|safe}}
+      {% if user.is_staff %}<a class="editlink" href="{% url 'admin:projects_project_change' p.pk %}">✍</a>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  {% if request.user.is_staff %}
+  <tr>
+    <td>
+      <a href="{% url 'admin:projects_project_add' %}"><img class="default" width="150" height="150" src="{% static 'cross.png' %}"></a>
+    </td>
+    <td>
+      <h1 class="pagetitle"><a class="addlink" href="{% url 'admin:projects_project_add' %}">+</a></h1>
+    </td>
+  </tr>
+  {% endif %}
+</table>
+
+{% endblock %}

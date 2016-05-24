@@ -195,7 +195,10 @@ ul.blocks {
       color: #E84C68 !important; }
 
 table.categories {
-  border-collapse: collapse; }
+  border-collapse: collapse;
+  width: 100%; }
+  table.categories td:first-child {
+    width: 1px; }
   table.categories td {
     padding: 2em;
     padding-left: 0;
@@ -226,7 +229,6 @@ div.work_detail {
     height: calc(100vh - 275px);
     min-height: 250px;
     width: 100%;
-    border: 1px solid #bbb;
     margin-bottom: 5px;
     padding: 1em; }
     div.work_detail div.image-container div.image {
@@ -237,7 +239,7 @@ div.work_detail {
       background-repeat: no-repeat; }
   div.work_detail a.previous, div.work_detail a.next {
     position: absolute;
-    bottom: -2em;
+    top: -2em;
     text-decoration: none; }
   div.work_detail a.previous {
     left: 0; }
@@ -245,8 +247,6 @@ div.work_detail {
     right: 0; }
 
 div.message {
-  border: 1px solid #bbb;
-  padding: 2em;
   position: relative;
   margin-bottom: 4em; }
   div.message a.addlink {
@@ -255,25 +255,22 @@ div.message {
     right: -1.5em;
     font-size: 1.5em; }
   div.message div.messageheader {
-    margin-left: 17em;
     margin-bottom: 1em; }
     div.message div.messageheader h1 {
       margin: 0; }
-    @media (max-width: 500px) {
-      div.message div.messageheader {
-        margin-left: 0; } }
   div.message img {
-    float: left;
-    width: 15em;
+    width: 100%;
+    max-width: 600px;
     margin-bottom: 2em; }
-    @media (max-width: 500px) {
-      div.message img {
-        float: none;
-        display: block; } }
   div.message p {
     clear: both; }
   @media (max-width: 500px) {
     div.message {
       padding: 1em; } }
+
+iframe {
+  width: 100%;
+  height: calc(100vh - 235px);
+  border: 1px solid #bbb; }
 
 /*# sourceMappingURL=main.css.map */

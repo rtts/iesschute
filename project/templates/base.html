@@ -48,6 +48,12 @@
 	<li><a href="{% url 'latest' %}">News</a></li>
 	{% endif %}
 
+        {% if current_url == 'projects' %}
+	<li><a class="current" href="{% url 'projects_index' %}">Projects</a></li>
+	{% else %}
+	<li><a href="{% url 'projects_index' %}">Projects</a></li>
+	{% endif %}
+
 	{% for p in pages %}
         {% if p == page  %}
 	<li><a class="current" href="{{p.get_absolute_url}}">{{p.name}}</a>{% if user.is_staff %} <a class="editlink" href="{% url 'admin:pages_page_change' p.pk %}">✍</a>{% endif %}</li>

@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'latest',
     'pages',
     'contact',
+    'projects',
 #    'debug_toolbar',
 ]
 
