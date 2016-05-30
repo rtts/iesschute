@@ -1,0 +1,59 @@
+		
+		body, #content, .title, .nav, .widgettitle { 
+			font-family : Verdana, Geneva, Tahoma, sans-serif ;
+			}
+		
+		body, .container, .container p, #content, div.notable-post {
+			color: ##000000 ;
+			
+			}
+		
+		h1,h2,h3,h4,h5,h6 {
+			font-family: Verdana, Tahoma, Geneva, sans-serif;
+			}
+		h1 { 
+			font-size: 80px;
+			}
+			
+		h1,h2,h3, .headertext h1 a, a:link, a:active, a:hover, .sf-menu li:hover, .sf-menu li.sfHover, .sf-menu a:focus, .sf-menu a:hover, .sf-menu a:active, 			  div.notable-post h3 a, link, 	div.notable-post a:hover, #links, #links h1, #links h2, #links a:hover, div.prevnext a:hover {
+			
+			color: ##000000; 
+			
+			}
+			
+		h4, .sf-menu a, .sf-menu a:visited, div.notable-post a, #sidebar h2.widgettitle, #links ul, #links ul li, #links ul li ul, links a {
+			
+			color: ##000000;
+			
+			}
+		.headertext {
+			
+			visibility:visible; 
+			
+			}
+		.container, .sf-menu li a, .sf-menu li li, .sf-menu li li li{
+			
+			background-color: ##000000;
+			
+			}
+		.nav, .widgettitle, div.prevnext{
+			
+			text-transform:none;
+			
+			}
+		div.footer {
+		
+		background-color: ##000000;
+		
+		border-top: solid 1px #ffffff;
+		
+		}
+		.sf-menu li li, .sf-menu li li li {
+	
+		border-top: solid 1px #ffffff;
+	
+		border-left: solid 1px #ffffff;
+		
+		}
+	
+	

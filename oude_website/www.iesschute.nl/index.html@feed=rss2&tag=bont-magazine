@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Ies Schute &#187; Bont Magazine</title>
+	<atom:link href="http://www.iesschute.nl/?feed=rss2&#038;tag=bont-magazine" rel="self" type="application/rss+xml" />
+	<link>http://www.iesschute.nl</link>
+	<description></description>
+	<lastBuildDate>Mon, 07 Mar 2016 14:28:49 +0000</lastBuildDate>
+	<language>nl-NL</language>
+		<sy:updatePeriod>hourly</sy:updatePeriod>
+		<sy:updateFrequency>1</sy:updateFrequency>
+	<generator>http://wordpress.org/?v=4.0.11</generator>
+	<item>
+		<title>BONT</title>
+		<link>http://www.iesschute.nl/?p=835</link>
+		<comments>http://www.iesschute.nl/?p=835#comments</comments>
+		<pubDate>Thu, 27 Dec 2012 15:05:27 +0000</pubDate>
+		<dc:creator><![CDATA[Annaies]]></dc:creator>
+				<category><![CDATA[Works]]></category>
+		<category><![CDATA[Bont]]></category>
+		<category><![CDATA[Bont Magazine]]></category>
+		<category><![CDATA[Brabants Dagblad]]></category>
+		<category><![CDATA[Eric Alink]]></category>
+
+		<guid isPermaLink="false">http://www.iesschute.nl/?p=835</guid>
+		<description><![CDATA[Maandelijks verzorg ik het beeld bij de column van Eric Alink in het BONT magazine van het Brabants Dagblad.]]></description>
+				<content:encoded><![CDATA[<h3>Maandelijks verzorg ik het beeld bij de column van Eric Alink in het BONT magazine van het Brabants Dagblad.</h3>
+<h3><a href="http://www.iesschute.nl/?attachment_id=836" rel="attachment wp-att-836"><img class="alignleft size-large wp-image-836" alt="SONY DSC" src="http://www.iesschute.nl/wp-content/uploads/2012/12/DSC03812-486x600.jpg" width="486" height="600" /></a></h3>
+]]></content:encoded>
+			<wfw:commentRss>http://www.iesschute.nl/?feed=rss2&#038;p=835</wfw:commentRss>
+		<slash:comments>0</slash:comments>
+		</item>
+	</channel>
+</rss>

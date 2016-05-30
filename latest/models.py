@@ -7,6 +7,7 @@ class Message(models.Model):
     title = models.CharField('titel', max_length=255)
     date = models.DateField('datum', default=date.today)
     image = models.ImageField('afbeelding', blank=True)
+    file = models.FileField('ander bestandstype (bijv. PDF)', blank=True)
     body = RichTextField('inhoud', blank=True)
 
     def get_absolute_url(self):

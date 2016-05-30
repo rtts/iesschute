@@ -13,6 +13,7 @@
   </div>
   {% if m.image %}<img src="{{m.image.url}}">{% endif %}
   {{m.body|safe}}
+  {% if m.file %}<p><a download href="{{m.file.url}}">Download the file</a></p>{% endif %}
 </div>
 {% endfor %}
 
