@@ -188,7 +188,8 @@ ul.blocks {
     ul.blocks li a {
       display: block;
       width: 100%;
-      height: 100%; }
+      height: 100%;
+      color: #333; }
     ul.blocks li a.addwork {
       font-size: 1.5em;
       text-decoration: none;
