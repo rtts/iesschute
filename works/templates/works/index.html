@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load thumbnail %}
 
 {% block content %}
 
@@ -8,7 +9,8 @@
   <tr>
     <td>
       {% if cat.image %}
-      <div style="background-image: url('{{cat.image.url}}')">
+      {% thumbnail cat.image 150x150 crop as thumb %}
+      <div style="background-image: url('{{thumb.url}}')">
 	<a href="{% url 'category' cat.name %}"><img width="150" height="150" src="{% static 'empty.gif' %}"></a>
       </div>
       {% else %}
