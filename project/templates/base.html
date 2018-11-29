@@ -20,8 +20,7 @@
       <div id="login">
         {% if user.is_authenticated %}
         {% trans 'Logged in as' %} <b>{{user.username}}</b> -
-        <a href="{% url 'logout' %}">{% trans 'Log out' %}</a> -
-        <a href="http://dashboard.rtts.eu/">Statistics</a>
+        <a href="{% url 'logout' %}">{% trans 'Log out' %}</a>
 	{% else %}
         <a href="{% url 'login' %}">{% trans 'Log in' %}</a>
 	{% endif %}
@@ -83,20 +82,5 @@
     </footer>
 
     {% block extrascript %}{% endblock %}
-
-    <!-- Piwik -->
-    <script type="text/javascript">
-      var _paq = _paq || [];
-      _paq.push(['trackPageView']);
-      _paq.push(['enableLinkTracking']);
-      (function() {
-        var u="//dashboard.rtts.eu/";
-        _paq.push(['setTrackerUrl', u+'piwik.php']);
-        _paq.push(['setSiteId', 11]);
-        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-        g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
-      })();
-    </script>
-    <noscript><p><img src="//dashboard.rtts.eu/piwik.php?idsite=11" style="border:0;" alt="" /></p></noscript>
   </body>
 </html>
