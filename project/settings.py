@@ -4,9 +4,14 @@ import os
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECT_DIR = os.path.join(BASE_DIR, 'project')
 
+try:
+    import uwsgi
+    DEBUG = False
+except ImportError:
+    DEBUG = True
+
 SECRET_KEY = '74r-54*0gxics2xeqf3_sz&zif*7gfa3#b^4klsuz+_ok!4t7h'
-DEBUG = False
-ALLOWED_HOSTS = ['iesschute.created.today', 'www.iesschute.nl']
+ALLOWED_HOSTS = ['*']
 ROOT_URLCONF = 'project.urls'
 WSGI_APPLICATION = 'project.wsgi.application'
 LANGUAGE_CODE = 'nl'
