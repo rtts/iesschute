@@ -7,6 +7,11 @@ def contact(request):
     if request.method == 'POST':
         email = request.POST.get('email')
         body = request.POST.get('body')
+        body = '''
+Afzender: {}
+
+{}
+'''.format(email, body)
         if email and body:
             email = EmailMessage(
                 subject='Ingevuld contactformulier op iesschute.nl',
