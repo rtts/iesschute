@@ -1,19 +1,19 @@
 from django.conf import settings
-from django.conf.urls import url, include
+from django.urls import path, include
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.contrib.auth.views import login, logout
+from django.contrib.auth.views import LoginView, LogoutView
 import works.urls, pages.urls, latest.urls, contact.urls, projects.urls
 
 urlpatterns = [
-    url(r'^login/$', login, name='login'),
-    url(r'^logout/$', logout, name='logout'),
-    url(r'^admin/', include(admin.site.urls)),
-    url(r'^works/', include(works.urls)),
-    url(r'^projects/', include(projects.urls)),
-    url(r'^news/', include(latest.urls)),
-    url(r'^contact/', include(contact.urls)),
-    url(r'^', include(pages.urls)),
+    path('login/', LoginView.as_view(), name='login'),
+    path('logout/', LogoutView.as_view(), name='logout'),
+    path('admin/', admin.site.urls),
+    path('works/', include(works.urls)),
+    path('projects/', include(projects.urls)),
+    path('news/', include(latest.urls)),
+    path('contact/', include(contact.urls)),
+    path('', include(pages.urls)),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

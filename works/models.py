@@ -1,6 +1,6 @@
 from django.db import models
 from django import forms
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from ckeditor.fields import RichTextField
 
 class Category(models.Model):
@@ -32,7 +32,7 @@ class Category(models.Model):
 
 class Work(models.Model):
     order = models.PositiveIntegerField('positie', default=0)
-    category = models.ForeignKey(Category, verbose_name='categorie', related_name='works')
+    category = models.ForeignKey(Category, verbose_name='categorie', related_name='works', on_delete=models.CASCADE)
     title = models.CharField('titel', max_length=255)
     image = models.ImageField('afbeelding')
     description = RichTextField('beschrijving', blank=True)
