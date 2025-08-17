@@ -10,7 +10,7 @@ try:
 except ImportError:
     DEBUG = True
 
-SECRET_KEY = '74r-54*0gxics2xeqf3_sz&zif*7gfa3#b^4klsuz+_ok!4t7h'
+SECRET_KEY = '74r-54*0gxics2xeqf3_sz&zif*7gfa3#b^4klsuz+_ok!4t7h'  # revoked
 ALLOWED_HOSTS = ['*']
 ROOT_URLCONF = 'project.urls'
 WSGI_APPLICATION = 'project.wsgi.application'
